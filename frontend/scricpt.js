@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const API_URL = "http://127.0.0.1:8000/predict";
+  const API_URL = "https://mental-health-score-ssqi.onrender.com/predict";
   const HISTORY_KEY = "mindmetric_prediction_history_v1";
   const MAX_HISTORY = 25;
   const FIELD_LABELS = {
