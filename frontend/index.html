@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f4">
+  <meta name="description" content="A research and educational machine learning project that estimates a mental health score from student lifestyle, academic, and digital behavior inputs.">
+  <title>Mental Health Score Prediction System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="scricpt.js" defer></script>
+</head>
+<body data-page="landing">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="index.html" aria-label="MindMetric home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>MindMetric</strong><small>Student wellbeing research</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu">
+        <span></span><span></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a class="active" href="#home">Home</a>
+        <a href="#about">About Project</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#features">Features</a>
+        <a href="#model">ML Model</a>
+        <a class="nav-dashboard-link" href="ml_project.html">ML Dashboard</a>
+        <a class="button button-small button-primary nav-cta" href="ml_project.html">Try Prediction <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Machine learning · Student wellbeing</p>
+        <h1>Understand mental health through <span>data &amp; AI.</span></h1>
+        <p class="hero-description">An intelligent Machine Learning application that estimates mental health scores using lifestyle patterns, academic information, and digital behavior.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="ml_project.html">Explore dashboard <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href="#about">Learn about the project <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-footnote"><span class="shield-icon" aria-hidden="true">✓</span><span>Educational research tool. Not a diagnostic service.</span></div>
+      </div>
+
+      <div class="hero-visual" aria-label="Illustration of student data being processed by a machine learning model and returned as a score estimate" role="img">
+        <div class="visual-topline"><span class="live-dot"></span><span>MODEL WORKFLOW</span><span class="visual-topline-rule"></span><span>01 — 03</span></div>
+        <div class="workflow-flow">
+          <div class="workflow-card input-card">
+            <div class="workflow-card-heading"><span class="workflow-icon icon-profile" aria-hidden="true">▦</span><span><strong>Student profile</strong><small>12 submitted fields</small></span></div>
+            <div class="signal-list" aria-hidden="true">
+              <span><i></i> Academic</span><span><i></i> Lifestyle</span><span><i></i> Digital habits</span>
+            </div>
+          </div>
+          <div class="connector" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="workflow-card model-card">
+            <div class="model-orbit" aria-hidden="true"><span></span><span></span><span></span><span></span><b>ML</b></div>
+            <strong>Trained model</strong><small>FastAPI inference</small>
+          </div>
+          <div class="connector connector-down" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="workflow-card output-card">
+            <span class="output-kicker">RESPONSE</span>
+            <strong>Score estimate</strong>
+            <code>predicted_mental_health_score</code>
+          </div>
+        </div>
+        <div class="visual-caption"><span>From validated inputs</span><span class="caption-line"></span><span>to a model response</span></div>
+        <div class="visual-decoration visual-decoration-one" aria-hidden="true"></div>
+        <div class="visual-decoration visual-decoration-two" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="trust-strip section-wrap" aria-label="Project principles">
+      <span><b>01</b> Transparent inputs</span><span><b>02</b> Real API response</span><span><b>03</b> No diagnostic claims</span>
+    </section>
+
+    <section class="section section-wrap" id="about">
+      <div class="section-heading split-heading">
+        <div><p class="eyebrow">About the project</p><h2>A data-informed view of student wellbeing.</h2></div>
+        <p class="section-intro">MindMetric connects a web form to a trained machine learning model. It turns a set of student-reported demographic, academic, lifestyle, and digital behavior inputs into the score estimate returned by the model.</p>
+      </div>
+      <div class="overview-grid">
+        <article class="overview-card overview-primary"><span class="card-index">01 / PURPOSE</span><h3>Make a model accessible</h3><p>A clear interface helps a user provide the inputs accepted by the supplied API and see its returned value in context.</p><div class="card-line" aria-hidden="true"></div></article>
+        <article class="overview-card"><span class="card-index">02 / INPUTS</span><h3>Bring related signals together</h3><p>The model accepts information about demographics, academics, platform use, daily routines, and self-reported stress.</p><div class="mini-tags"><span>Academic</span><span>Digital</span><span>Lifestyle</span></div></article>
+        <article class="overview-card"><span class="card-index">03 / OUTPUT</span><h3>Show the actual prediction</h3><p>The dashboard displays the numerical score received from the backend without adding an unsupported rating or interpretation.</p><div class="output-chip"><span class="live-dot"></span> API response</div></article>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="how-it-works">
+      <div class="section-wrap">
+        <div class="section-heading centered-heading"><p class="eyebrow">How it works</p><h2>A simple path from inputs to estimate.</h2><p class="section-intro">The browser validates the form, the API prepares model features, and the dashboard presents the returned score.</p></div>
+        <ol class="steps-grid">
+          <li class="step-card"><span class="step-number">01</span><div class="step-icon" aria-hidden="true"><span class="step-input-icon">⌁</span></div><h3>Enter information</h3><p>Provide the 12 demographic, academic, digital behavior, lifestyle, and stress inputs.</p></li>
+          <li class="step-card"><span class="step-number">02</span><div class="step-icon" aria-hidden="true"><span class="step-check-icon">✓</span></div><h3>Validate and submit</h3><p>Frontend checks mirror the supplied Pydantic field types and allowed values before sending JSON.</p></li>
+          <li class="step-card"><span class="step-number">03</span><div class="step-icon" aria-hidden="true"><span class="step-model-icon">ML</span></div><h3>Run model inference</h3><p>FastAPI builds a feature row and passes it to the serialized model for prediction.</p></li>
+          <li class="step-card"><span class="step-number">04</span><div class="step-icon" aria-hidden="true"><span class="step-output-icon">↗</span></div><h3>Review the response</h3><p>The dashboard displays the numerical value returned by the API and a summary of the submitted inputs.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-wrap" id="features">
+      <div class="section-heading split-heading"><div><p class="eyebrow">Application features</p><h2>Built around the model’s real interface.</h2></div><p class="section-intro">Each part of the experience supports the actual request and response flow described by the backend.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card"><span class="feature-icon" aria-hidden="true">⌘</span><h3>Model-based estimate</h3><p>Prediction results come from the FastAPI endpoint; there is no browser-side substitute.</p></article>
+        <article class="feature-card"><span class="feature-icon" aria-hidden="true">◷</span><h3>Lifestyle and behavior</h3><p>Daily use, unlocks, activity, sleep, and stress are included in the submitted profile.</p></article>
+        <article class="feature-card"><span class="feature-icon" aria-hidden="true">▤</span><h3>Academic context</h3><p>Academic level and study hours are collected using the types and limits in the API schema.</p></article>
+        <article class="feature-card"><span class="feature-icon" aria-hidden="true">↗</span><h3>Interactive dashboard</h3><p>A grouped form, input visualization, and persistent local prediction history make results easier to review.</p></article>
+        <article class="feature-card"><span class="feature-icon" aria-hidden="true">⇄</span><h3>Direct API integration</h3><p>The browser sends a JSON POST request to the supplied <code>/predict</code> endpoint.</p></article>
+        <article class="feature-card"><span class="feature-icon" aria-hidden="true">▥</span><h3>Input visualization</h3><p>Charts summarize the values you entered; they do not describe feature importance or causality.</p></article>
+      </div>
+    </section>
+
+    <section class="model-section" id="model">
+      <div class="section-wrap model-layout">
+        <div class="model-copy"><p class="eyebrow eyebrow-light">About the ML model</p><h2>A trained pipeline, served through FastAPI.</h2><p>The supplied pickle loads as a scikit-learn pipeline with preprocessing and a random forest regressor. The backend builds the input row and asks that pipeline for a prediction. The frontend uses the numerical field in the API response.</p><p>No training dataset size, evaluation score, output range, or score interpretation is documented in the supplied files, so this project does not present those as facts.</p><a class="button button-light" href="ml_project.html">Open the dashboard <span aria-hidden="true">↗</span></a></div>
+        <div class="model-spec-card"><div class="spec-heading"><span class="spec-status"><i></i> PIPELINE METADATA</span><span class="spec-version">SUPPLIED MODEL</span></div><div class="spec-row"><span>Estimator</span><strong>RandomForestRegressor</strong></div><div class="spec-row"><span>Input handling</span><strong>ColumnTransformer</strong></div><div class="spec-row"><span>Response field</span><strong>predicted_mental_health_score</strong></div><div class="spec-note"><span aria-hidden="true">i</span><p>Model details shown here are limited to metadata inspected in the provided pickle. No performance metric is asserted.</p></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="section-wrap footer-main"><a class="brand brand-footer" href="#home"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span class="brand-copy"><strong>MindMetric</strong><small>Student wellbeing research</small></span></a><p>A machine learning project for educational and research use. It is not a medical diagnosis or a substitute for professional mental health advice.</p><div class="footer-links"><a href="#about">About</a><a href="#how-it-works">How it works</a><a href="ml_project.html">Dashboard</a></div></div>
+    <div class="section-wrap footer-bottom"><span>© <span data-current-year>2026</span> MindMetric · Project showcase</span><span>Python · FastAPI · Pandas · Joblib · scikit-learn · HTML · CSS · JavaScript</span></div>
+  </footer>
+</body>
+</html>

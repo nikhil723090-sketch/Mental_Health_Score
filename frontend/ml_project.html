@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f4">
+  <meta name="description" content="Submit a student profile to the Mental Health Score Prediction System API and review the model's returned score estimate.">
+  <title>Prediction Dashboard · MindMetric</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="scricpt.js" defer></script>
+</head>
+<body data-page="dashboard">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header dashboard-header">
+    <div class="nav-shell">
+      <a class="brand" href="index.html" aria-label="MindMetric home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>MindMetric</strong><small>Student wellbeing research</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu">
+        <span></span><span></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#about">About Project</a>
+        <a href="index.html#how-it-works">How It Works</a>
+        <a href="index.html#features">Features</a>
+        <a class="active" href="ml_project.html" aria-current="page">ML Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="dashboard-main section-wrap">
+    <div class="dashboard-heading">
+      <div>
+        <div class="breadcrumbs"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Prediction dashboard</span></div>
+        <p class="eyebrow">Mental Health Score Prediction System</p>
+        <h1>Student profile <span>&amp; score estimate</span></h1>
+        <p class="dashboard-lede">Enter the information requested by the model API. Your result will show the numerical prediction returned by the server.</p>
+      </div>
+      <div class="endpoint-badge"><span class="endpoint-icon" aria-hidden="true">⇄</span><span><small>API ENDPOINT</small><strong>POST /predict</strong><code>127.0.0.1:8000</code></span></div>
+    </div>
+
+    <div class="notice-banner" id="notice-banner" role="status" aria-live="polite" hidden></div>
+
+    <div class="dashboard-grid">
+      <section class="panel form-panel" aria-labelledby="form-title">
+        <div class="panel-heading">
+          <div><span class="section-kicker">PREDICTION INPUT</span><h2 id="form-title">Build a student profile</h2><p>All 12 fields are required. Use the values that best match the profile being explored.</p></div>
+          <span class="required-note"><span aria-hidden="true">*</span> Required</span>
+        </div>
+
+        <form id="predict-form" novalidate>
+          <fieldset class="form-section">
+            <legend><span class="form-step">01</span><span><strong>Personal information</strong><small>Basic demographic details</small></span></legend>
+            <div class="form-fields form-fields-two">
+              <div class="field" data-field="age"><label for="age">Age <span class="required-mark" aria-hidden="true">*</span></label><input id="age" name="age" type="number" min="10" max="100" step="1" inputmode="numeric" placeholder="e.g. 21" required aria-describedby="age-hint age-error"><small class="field-hint" id="age-hint">Enter a whole number from 10 to 100.</small><small class="field-error" id="age-error"></small></div>
+              <div class="field" data-field="gender"><label for="gender">Gender <span class="required-mark" aria-hidden="true">*</span></label><select id="gender" name="gender" required aria-describedby="gender-error"><option value="">Select gender</option><option>Male</option><option>Female</option></select><small class="field-error" id="gender-error"></small></div>
+              <div class="field field-wide" data-field="country"><label for="country">Country <span class="required-mark" aria-hidden="true">*</span></label><input id="country" name="country" type="text" list="country-options" autocomplete="country-name" maxlength="100" placeholder="Choose or type a country name" required aria-describedby="country-hint country-error"><datalist id="country-options"><option value="India"><option value="USA"><option value="Canada"><option value="Australia"><option value="UK"><option value="Germany"><option value="Mexico"><option value="Turkey"><option value="France"><option value="Other"></datalist><small class="field-hint" id="country-hint">Common model categories are suggested. Other country names are also accepted and sent unchanged.</small><small class="field-error" id="country-error"></small></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend><span class="form-step">02</span><span><strong>Academic information</strong><small>Study context and routine</small></span></legend>
+            <div class="form-fields form-fields-two">
+              <div class="field" data-field="academic_level"><label for="academic_level">Academic level <span class="required-mark" aria-hidden="true">*</span></label><select id="academic_level" name="academic_level" required aria-describedby="academic_level-error"><option value="">Select academic level</option><option>Undergraduate</option><option>Graduate</option><option>High School</option></select><small class="field-error" id="academic_level-error"></small></div>
+              <div class="field" data-field="study_hours"><label for="study_hours">Study hours <span class="required-mark" aria-hidden="true">*</span></label><div class="input-with-unit"><input id="study_hours" name="study_hours" type="number" min="0" max="24" step="0.1" inputmode="decimal" placeholder="e.g. 4" required aria-describedby="study_hours-hint study_hours-error"><span aria-hidden="true">hrs/day</span></div><small class="field-hint" id="study_hours-hint">Daily hours, from 0 to 24.</small><small class="field-error" id="study_hours-error"></small></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend><span class="form-step">03</span><span><strong>Digital behavior</strong><small>Platform choice and daily use</small></span></legend>
+            <div class="form-fields form-fields-two">
+              <div class="field" data-field="most_used_platform"><label for="most_used_platform">Most used platform <span class="required-mark" aria-hidden="true">*</span></label><select id="most_used_platform" name="most_used_platform" required aria-describedby="most_used_platform-error"><option value="">Select a platform</option><option>Facebook</option><option>LinkedIn</option><option>Instagram</option><option>Snapchat</option><option>Twitter</option><option>YouTube</option><option>TikTok</option><option>LINE</option><option>KakaoTalk</option><option>VKontakte</option><option>WhatsApp</option><option>WeChat</option></select><small class="field-error" id="most_used_platform-error"></small></div>
+              <div class="field" data-field="purpose_of_use"><label for="purpose_of_use">Purpose of use <span class="required-mark" aria-hidden="true">*</span></label><select id="purpose_of_use" name="purpose_of_use" required aria-describedby="purpose_of_use-error"><option value="">Select a purpose</option><option>Networking</option><option>Education</option><option>Entertainment</option><option>News</option></select><small class="field-error" id="purpose_of_use-error"></small></div>
+              <div class="field" data-field="avg_daily_usage_hours"><label for="avg_daily_usage_hours">Average daily usage <span class="required-mark" aria-hidden="true">*</span></label><div class="input-with-unit"><input id="avg_daily_usage_hours" name="avg_daily_usage_hours" type="number" min="0" max="24" step="0.1" inputmode="decimal" placeholder="e.g. 5.5" required aria-describedby="avg_daily_usage_hours-hint avg_daily_usage_hours-error"><span aria-hidden="true">hrs/day</span></div><small class="field-hint" id="avg_daily_usage_hours-hint">Daily hours, from 0 to 24.</small><small class="field-error" id="avg_daily_usage_hours-error"></small></div>
+              <div class="field" data-field="daily_unlocks"><label for="daily_unlocks">Daily unlocks <span class="required-mark" aria-hidden="true">*</span></label><div class="input-with-unit"><input id="daily_unlocks" name="daily_unlocks" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 80" required aria-describedby="daily_unlocks-hint daily_unlocks-error"><span aria-hidden="true">per day</span></div><small class="field-hint" id="daily_unlocks-hint">Enter a whole number of 0 or more.</small><small class="field-error" id="daily_unlocks-error"></small></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend><span class="form-step">04</span><span><strong>Lifestyle information</strong><small>Movement and sleep patterns</small></span></legend>
+            <div class="form-fields form-fields-two">
+              <div class="field" data-field="physical_activity_hours"><label for="physical_activity_hours">Physical activity <span class="required-mark" aria-hidden="true">*</span></label><div class="input-with-unit"><input id="physical_activity_hours" name="physical_activity_hours" type="number" min="0" max="24" step="0.1" inputmode="decimal" placeholder="e.g. 1.5" required aria-describedby="physical_activity_hours-hint physical_activity_hours-error"><span aria-hidden="true">hrs/day</span></div><small class="field-hint" id="physical_activity_hours-hint">Daily hours, from 0 to 24.</small><small class="field-error" id="physical_activity_hours-error"></small></div>
+              <div class="field" data-field="sleep_hours_per_night"><label for="sleep_hours_per_night">Sleep per night <span class="required-mark" aria-hidden="true">*</span></label><div class="input-with-unit"><input id="sleep_hours_per_night" name="sleep_hours_per_night" type="number" min="0" max="24" step="0.1" inputmode="decimal" placeholder="e.g. 7" required aria-describedby="sleep_hours_per_night-hint sleep_hours_per_night-error"><span aria-hidden="true">hrs/night</span></div><small class="field-hint" id="sleep_hours_per_night-hint">Hours per night, from 0 to 24.</small><small class="field-error" id="sleep_hours_per_night-error"></small></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section form-section-last">
+            <legend><span class="form-step">05</span><span><strong>Stress information</strong><small>Self-reported stress level</small></span></legend>
+            <div class="form-fields">
+              <div class="field field-wide" data-field="stress_level"><label for="stress_level">Stress level <span class="required-mark" aria-hidden="true">*</span></label><select id="stress_level" name="stress_level" required aria-describedby="stress_level-hint stress_level-error"><option value="">Select a level</option><option>Low</option><option>Medium</option><option>High</option><option>Very High</option></select><small class="field-hint" id="stress_level-hint">Select the value that best matches the information being entered.</small><small class="field-error" id="stress_level-error"></small></div>
+            </div>
+          </fieldset>
+
+          <div class="form-actions"><button class="button button-secondary reset-button" type="reset" id="reset-btn">Reset form</button><button class="button button-primary submit-button" type="submit" id="submit-btn"><span class="button-label">Submit prediction</span><span class="button-spinner" aria-hidden="true"></span><span class="button-arrow" aria-hidden="true">↗</span></button></div>
+          <p class="form-api-note"><span aria-hidden="true">↳</span> Your browser sends the 12 fields to <code>http://127.0.0.1:8000/predict</code>.</p>
+        </form>
+      </section>
+
+      <aside class="result-column" aria-label="Prediction result">
+        <section class="result-card" aria-labelledby="result-heading">
+          <div class="result-card-top"><span class="result-overline">MODEL OUTPUT</span><span class="result-mark" aria-hidden="true">↗</span></div>
+          <h2 id="result-heading">Predicted mental health score</h2>
+          <div class="score-display" aria-live="polite" aria-atomic="true"><span id="score-number">—</span></div>
+          <p class="result-caption" id="result-caption">Your returned score will appear here after a successful prediction.</p>
+          <div class="result-divider"></div>
+          <div class="result-meta"><span><i class="meta-dot meta-dot-neutral"></i> <span id="result-state-label">Waiting for input</span></span><span id="result-time"></span></div>
+          <div class="result-empty-graphic" id="result-empty-graphic" aria-hidden="true"><span class="empty-grid-line"></span><span class="empty-grid-line"></span><span class="empty-grid-line"></span><span class="empty-grid-line"></span><span class="empty-grid-line"></span></div>
+          <p class="result-source">Value read from <code>predicted_mental_health_score</code></p>
+        </section>
+        <div class="disclaimer-card"><span class="disclaimer-icon" aria-hidden="true">i</span><p>This application provides an ML-based score estimate for educational and research purposes only. It is not a medical diagnosis or a substitute for professional mental health advice.</p></div>
+        <div class="local-note"><span class="local-note-icon" aria-hidden="true">▣</span><p><strong>History stays in this browser.</strong> Successful records are stored in localStorage on this device, not in a server-side database.</p></div>
+      </aside>
+    </div>
+
+    <section class="analytics-section" id="analytics" aria-labelledby="analytics-heading">
+      <div class="section-heading analytics-heading"><div><p class="eyebrow">Input analytics</p><h2 id="analytics-heading">A snapshot of this profile</h2><p class="section-intro">Charts summarize submitted values only. They do not explain the model’s internal reasoning.</p></div><span class="analytics-tag"><span class="live-dot"></span> USER INPUTS</span></div>
+      <div class="analytics-grid">
+        <article class="panel chart-panel"><div class="panel-heading compact-heading"><div><h3>Hours per day</h3><p>Entered study, platform use, activity, and sleep hours.</p></div><span class="chart-unit">HOURS</span></div><div class="chart-wrap"><canvas id="input-chart" role="img" aria-label="Bar chart of the profile's entered daily hours">The chart will appear after a successful prediction.</canvas><p class="chart-empty" id="chart-empty">Submit a valid profile to view its input summary.</p></div><p class="chart-disclaimer">Submitted values · no feature importance or causal interpretation</p></article>
+        <article class="panel profile-summary-panel"><div class="panel-heading compact-heading"><div><h3>Latest profile</h3><p>Values included in the most recent successful request.</p></div></div><div class="profile-summary-content" id="profile-summary"><div class="summary-empty"><span class="summary-empty-icon" aria-hidden="true">＋</span><p>Your submitted values will be summarized here.</p></div></div></article>
+      </div>
+    </section>
+
+    <section class="history-section" id="history" aria-labelledby="history-heading">
+      <div class="section-heading history-heading"><div><p class="eyebrow">On this device</p><h2 id="history-heading">Prediction history</h2><p class="section-intro">Successful predictions are saved locally so you can review them after refreshing this page.</p></div><button class="button button-secondary clear-history-button" id="clear-history-btn" type="button" disabled>Clear history</button></div>
+      <div class="panel history-panel">
+        <div class="history-toolbar"><span id="history-count">0 records saved</span><span>Stored in browser localStorage</span></div>
+        <div class="table-wrap"><table class="history-table"><thead><tr><th scope="col">Date &amp; time</th><th scope="col">Returned score</th><th scope="col">Profile summary</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead><tbody id="history-rows"></tbody></table></div>
+        <div class="history-empty" id="history-empty"><span class="history-empty-mark" aria-hidden="true">↗</span><strong>No predictions saved yet</strong><p>Your successful API responses will appear here.</p></div>
+      </div>
+    </section>
+
+    <section class="feature-explanations" id="features-used" aria-labelledby="features-heading">
+      <div class="section-heading"><p class="eyebrow">Feature reference</p><h2 id="features-heading">What each input represents</h2><p class="section-intro">These definitions describe what the fields collect. They do not imply that any input raises or lowers the returned score.</p></div>
+      <div class="feature-reference-grid">
+        <article><span>01</span><h3>Age</h3><p>Age in years, from 10 to 100.</p></article>
+        <article><span>02</span><h3>Gender</h3><p>One of the two gender values accepted by the API.</p></article>
+        <article><span>03</span><h3>Country</h3><p>Country name supplied by the user. The backend maps selected countries to its predefined groups.</p></article>
+        <article><span>04</span><h3>Academic level</h3><p>Undergraduate, Graduate, or High School.</p></article>
+        <article><span>05</span><h3>Most used platform</h3><p>The primary platform selected from the API’s supported list.</p></article>
+        <article><span>06</span><h3>Purpose of use</h3><p>Networking, Education, Entertainment, or News.</p></article>
+        <article><span>07</span><h3>Average daily usage</h3><p>Average hours of social media use per day, from 0 to 24.</p></article>
+        <article><span>08</span><h3>Daily unlocks</h3><p>Number of device unlocks in a day, 0 or more.</p></article>
+        <article><span>09</span><h3>Study hours</h3><p>Hours spent studying per day, from 0 to 24.</p></article>
+        <article><span>10</span><h3>Physical activity</h3><p>Hours of physical activity per day, from 0 to 24.</p></article>
+        <article><span>11</span><h3>Sleep per night</h3><p>Hours of sleep per night, from 0 to 24.</p></article>
+        <article><span>12</span><h3>Stress level</h3><p>Self-reported level: Low, Medium, High, or Very High.</p></article>
+      </div>
+    </section>
+
+    <footer class="dashboard-footer"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span class="brand-copy"><strong>MindMetric</strong><small>Student wellbeing research</small></span></a><span>Educational and research purposes only · <a href="index.html#model">About the model</a></span></footer>
+  </main>
+
+  <dialog class="details-dialog" id="history-dialog" aria-labelledby="details-dialog-title">
+    <div class="dialog-header"><div><p class="eyebrow">Saved API response</p><h2 id="details-dialog-title">Prediction details</h2></div><button class="dialog-close" id="dialog-close-btn" type="button" aria-label="Close details">×</button></div>
+    <div class="dialog-score"><span>Returned score</span><strong id="dialog-score"></strong><small id="dialog-date"></small></div>
+    <dl class="dialog-fields" id="dialog-fields"></dl>
+    <p class="dialog-note">This record is stored in browser localStorage on this device.</p>
+  </dialog>
+</body>
+</html>
